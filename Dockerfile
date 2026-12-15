@@ -1,9 +1,12 @@
 # Image worker AbsentMotion siap pakai buat Vast.ai.
+# Base vastai mini: layer-nya umum ter-cache di host Vast dan
+# lingkungan CUDA/EGL NVIDIA-nya terbukti jalan. Image Ubuntu polos
+# gagal ekspor Java 15 Des 2026 22.53 WITA, EGL NVIDIA tidak ada.
 # Isi: Node 22, JDK 17, ffmpeg, libEGL/GL, AbsentMotion 5.6.3
 # terpasang di /root/lumina-gpu-worker/AbsentMotion.
 # Paket worker privat (kode + env rahasia) tetap dikirim pemicu
 # lewat onstart, image ini tidak memuat rahasia apa pun.
-FROM ubuntu:22.04
+FROM vastai/base-image:cuda-12.9-mini-py312-2026-11-20
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
