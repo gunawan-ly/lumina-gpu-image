@@ -2,7 +2,7 @@
 # Base vastai mini: layer-nya umum ter-cache di host Vast dan
 # lingkungan CUDA/EGL NVIDIA-nya terbukti jalan. Image Ubuntu polos
 # gagal ekspor Java 15 Des 2026 22.53 WITA, EGL NVIDIA tidak ada.
-# Isi: Node 22, JDK 17, ffmpeg, libEGL/GL, AbsentMotion 5.6.5
+# Isi: Node 22, JDK 17, ffmpeg, libEGL/GL, AbsentMotion 5.7.0
 # terpasang di /root/lumina-gpu-worker/AbsentMotion.
 # Paket worker privat (kode + env rahasia) tetap dikirim pemicu
 # lewat onstart, image ini tidak memuat rahasia apa pun.
@@ -18,7 +18,7 @@ ARG NODE_VERSION=22.14.0
 RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" \
       | tar -xJ -C /usr/local --strip-components=1 \
  && node --version
-ARG ABSENT_VERSION=5.6.5
+ARG ABSENT_VERSION=5.7.0
 RUN mkdir -p /root/lumina-gpu-worker /tmp/absent-extract \
  && curl -fsSL -o /tmp/absentmotion.tar.gz \
       "https://github.com/Comett1225/AbsentMotion/releases/download/v${ABSENT_VERSION}/AbsentMotion-${ABSENT_VERSION}-linux-x86_64.tar.gz" \
